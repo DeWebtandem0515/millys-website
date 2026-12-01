@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import CtaBand from '../ui/CtaBand.astro';
+import MenuNavigation from '../menu/MenuNavigation.astro';
+import MenuCategory from '../menu/MenuCategory.astro';
+import MenuSpotlight from '../menu/MenuSpotlight.astro';
+import { categories, menuIsConcept } from '../../data/menu';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const m = t(lang).menu;
+---
+<BaseLayout lang={lang} routeKey="menu">
+  <PageHeader id="menu-title" eyebrow={m.eyebrow} title={m.title} lead={m.lead}
+    image="menu-croissant" imageAlt={lang === 'nl' ? 'Croissant op een donkere ondergrond, bestoven met poedersuiker' : 'Croissant on a dark surface, dusted with icing sugar'}
+    detail="m-lattes" detailAlt={lang === 'nl' ? 'Twee cappuccino’s met latte art' : 'Two cappuccinos with latte art'}>
+    {menuIsConcept && <p class="concept-note t-small"><span class="t-label">{t(lang).common.concept}</span>{m.conceptNotice}</p>}
+  </PageHeader>
+  <MenuNavigation lang={lang} />
+  {categories.map((c, i) => (
+    <>
+      <MenuCategory category={c} index={i} lang={lang} showImage={c.id !== 'specials'} />
+      {c.id === 'specials' && <MenuSpotlight lang={lang} />}
+    </>
+  ))}
+  <p class="container allergens t-small t-muted">{m.allergensNote}</p>
+  <CtaBand title={m.ctaTitle} body={m.ctaBody} primary={{ href: path('visit', lang), label: m.ctaLink }} />
+</BaseLayout>
+<style>
+  .concept-note { display: flex; gap: 0.9rem; align-items: baseline; padding: 0.85rem 1rem; border: 1px solid var(--line); max-width: 32rem; }
+  .concept-note .t-label { flex: none; padding: 0.2rem 0.45rem; background: var(--color-espresso); color: var(--color-cream); font-size: 0.6rem; }
+  .allergens { padding-block: 2rem; text-align: center; }
+</style>

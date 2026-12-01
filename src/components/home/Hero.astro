@@ -1,0 +1,86 @@
+---
+import Heading from '../ui/Heading.astro';
+import Media from '../ui/Media.astro';
+import Button from '../ui/Button.astro';
+import TextLink from '../ui/TextLink.astro';
+import Label from '../ui/Label.astro';
+import Stamp from '../brand/Stamp.astro';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const h = t(lang).home.hero;
+---
+<section class="hero surface-cream" aria-labelledby="hero-title">
+  <div class="hero__grid container grid">
+    <div class="hero__text">
+      <Label flourish>{h.eyebrow}</Label>
+      <Heading id="hero-title" lines={h.title} as="h1" size="hero" class="hero__title" delay={150} />
+      <div class="hero__intro" data-reveal="fade" style="--delay:600ms">
+        <p class="t-lead">{h.lead}</p>
+        <div class="hero__ctas">
+          <Button href={path('about', lang)}>{h.ctaPrimary}</Button>
+          <TextLink href={path('menu', lang)}>{h.ctaSecondary}</TextLink>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <Media
+        name="hero-iced-latte" alt={h.imageAlt} ratio="4 / 5" priority parallax={0.06}
+        sizes="(min-width: 900px) 42vw, 92vw" class="hero__main" focal="50% 60%"
+      />
+      <Media
+        name="hero-pour" alt={h.detailAlt} ratio="3 / 4" shape="arch" delay={350}
+        sizes="(min-width: 900px) 16vw, 40vw" class="hero__detail" focal="45% 50%"
+      />
+      <Stamp text={h.stamp} class="hero__stamp" />
+      <p class="hero__coords t-label" aria-hidden="true">53°02′ N — 5°40′ E</p>
+    </div>
+  </div>
+  <div class="hero__scroll container" aria-hidden="true"><span class="t-label">{h.scroll}</span><span class="hero__scroll-line"></span></div>
+</section>
+
+<style>
+  .hero { position: relative; padding-top: calc(var(--header-h) + clamp(1rem, 3vw, 3rem)); padding-bottom: var(--space-xl); overflow: hidden; }
+  .hero__grid { align-items: end; row-gap: 2.5rem; min-height: calc(100svh - var(--header-h) - 6rem); }
+  .hero__text { grid-column: 1 / span 7; grid-row: 1; position: relative; z-index: 2; align-self: center; padding-bottom: 2rem; }
+  .hero :global(.hero__title) { margin-block: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.5rem, 3vw, 2.75rem); }
+  .hero :global(.hero__title .line:nth-child(2)) { padding-left: 0.9em; }
+  .hero :global(.hero__title .line:nth-child(3)) { padding-left: 0.35em; }
+  .hero :global(.hero__title em) { color: var(--color-espresso); }
+  .hero__intro { display: grid; gap: 2rem; max-width: 30rem; margin-left: clamp(0rem, 6vw, 7rem); }
+  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+  .hero__visual { grid-column: 8 / span 5; grid-row: 1; position: relative; align-self: center; }
+  .hero :global(.hero__main .media) { max-height: calc(100svh - var(--header-h) - 5rem); }
+  .hero :global(.hero__detail) { position: absolute; width: 40%; left: -30%; bottom: -6%; z-index: 3; }
+  .hero :global(.hero__detail .media) { box-shadow: 0 0 0 clamp(6px, 0.7vw, 10px) var(--color-cream); }
+  .hero :global(.hero__stamp) { position: absolute; top: -2.25rem; right: -1.5rem; z-index: 3; color: var(--color-espresso); background: var(--color-cream); }
+  .hero__coords { position: absolute; right: calc(-1 * var(--gutter) + 0.4rem); top: 50%; writing-mode: vertical-rl; transform: translate(50%, -50%) rotate(180deg); font-size: 0.65rem; color: var(--fg-muted); white-space: nowrap; }
+
+  .hero__scroll { display: flex; align-items: center; gap: 1rem; margin-top: var(--space-m); color: var(--fg-muted); }
+  .hero__scroll-line { position: relative; width: 4rem; height: 1px; background: var(--line); overflow: hidden; }
+  .hero__scroll-line::after { content: ''; position: absolute; inset: 0; background: var(--color-espresso); transform: translateX(-100%); animation: scrollcue 2.4s var(--ease-in-out) infinite 1.5s; }
+  @keyframes scrollcue { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+
+  @media (max-width: 1100px) and (min-width: 900px) {
+    .hero__text { grid-column: 1 / span 7; }
+    .hero__visual { grid-column: 8 / span 5; }
+  }
+  @media (max-width: 899px) {
+    .hero { padding-top: calc(var(--header-h) + 0.75rem); }
+    .hero__grid { min-height: 0; row-gap: 0; }
+    .hero__text, .hero__visual { grid-column: 1 / -1; }
+    .hero__text { display: contents; }
+    .hero__text > :global(.label) { grid-column: 1 / -1; grid-row: 1; }
+    .hero :global(.hero__title) { grid-column: 1 / -1; grid-row: 2; margin-block: 1rem 1.75rem; }
+    .hero__visual { grid-row: 3; margin-left: 18%; margin-right: calc(-1 * var(--gutter)); }
+    .hero :global(.hero__main .media) { max-height: none; aspect-ratio: 4 / 4.6; }
+    .hero :global(.hero__detail) { width: 42%; left: -24%; bottom: -10%; }
+    .hero :global(.hero__stamp) { top: -1.75rem; right: auto; left: -16%; width: 6.25rem; }
+    .hero__coords { display: none; }
+    .hero__intro { grid-column: 1 / -1; grid-row: 4; margin: 3.75rem 0 0; }
+    .hero__scroll { display: none; }
+  }
+</style>

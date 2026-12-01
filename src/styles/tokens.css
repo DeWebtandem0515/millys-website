@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Milly's — design tokens
+   Kleuren zijn exact overgenomen uit logo_final.pdf (pagina 2, zes varianten).
+   ========================================================================== */
+:root {
+  /* Merkkleuren (bron: logo_final.pdf) */
+  --color-cream: #e3d8cd;
+  --color-nude: #d4b8a8;
+  --color-taupe: #a08873;
+  --color-dusty-rose: #bd9b96;
+  --color-espresso: #41240f;
+  --color-soft-black: #231f20;
+
+  /* Afgeleide tinten — uitsluitend lichtere/donkerdere varianten van de merkkleuren */
+  --color-paper: #ece4dc;        /* cream, iets lichter: voor ritme tussen secties */
+  --color-espresso-deep: #2e190a; /* espresso, dieper: hover op donkere vlakken */
+  --color-rose-soft: #cdb0ab;    /* dusty rose, lichter */
+  --color-taupe-text: #6b5643;   /* taupe, donker genoeg voor kleine tekst op cream (≈5:1, AA) */
+
+  /* Semantisch */
+  --bg: var(--color-cream);
+  --fg: var(--color-espresso);
+  --fg-muted: var(--color-taupe-text);
+  --line: color-mix(in srgb, var(--color-espresso) 22%, transparent);
+  --focus: var(--color-espresso);
+
+  /* Typografie */
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-hero: clamp(3.5rem, 1.6rem + 8.4vw, 9.75rem);   /* 56px → 156px */
+  --fs-display: clamp(2.6rem, 1.4rem + 5vw, 6.25rem);  /* 42px → 100px */
+  --fs-h2: clamp(2.3rem, 1.5rem + 3.4vw, 4.75rem);     /* 37px → 76px */
+  --fs-h3: clamp(1.75rem, 1.35rem + 1.5vw, 3rem);      /* 28px → 48px */
+  --fs-h4: clamp(1.4rem, 1.2rem + 0.6vw, 1.85rem);
+  --fs-body-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem); /* 15 → 17px */
+  --fs-small: 0.875rem;
+  --fs-nav: 0.8438rem;   /* 13.5px */
+  --fs-label: 0.71875rem; /* 11.5px */
+
+  --lh-tight: 0.92;
+  --lh-heading: 1.02;
+  --lh-body: 1.65;
+  --tracking-label: 0.2em;
+  --tracking-nav: 0.06em;
+
+  /* Spacing (8pt-basis, vloeiend) */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --space-xl: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --space-2xl: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --space-3xl: clamp(6rem, 3.5rem + 10vw, 13rem);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+  --grid-gap: clamp(1rem, 0.5rem + 1.6vw, 2rem);
+  --container: 1560px;
+  --measure: 34rem;
+  --header-h: clamp(4.25rem, 3.8rem + 1.4vw, 5.5rem);
+
+  /* Lijnen & vormen */
+  --hairline: 1px;
+  --radius-none: 0;
+  --radius-s: 2px;
+  --radius-arch: 999px 999px 0 0; /* De boog — afgeleid van de bogen in de “m” van het beeldmerk */
+
+  /* Beweging */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 220ms;
+  --dur-base: 480ms;
+  --dur-slow: 1100ms;
+  --dur-reveal: 1300ms;
+
+  /* Beeldverhoudingen */
+  --ratio-portrait: 3 / 4;
+  --ratio-tall: 2 / 3;
+  --ratio-editorial: 4 / 5;
+  --ratio-landscape: 3 / 2;
+  --ratio-wide: 16 / 9;
+}

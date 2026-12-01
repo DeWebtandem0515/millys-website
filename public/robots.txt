@@ -1,0 +1,7 @@
+# DEMO-MODUS — de conceptversie mag niet geïndexeerd worden.
+# Bij livegang vervangen door:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://<definitief-domein>/sitemap-index.xml
+User-agent: *
+Disallow: /

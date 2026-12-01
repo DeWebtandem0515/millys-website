@@ -1,0 +1,22 @@
+---
+/** Sterke tekstlink met geanimeerde onderlijn en minimalistische pijl. */
+import Arrow from './Arrow.astro';
+interface Props { href: string; class?: string; arrow?: boolean; external?: boolean; }
+const { href, class: cls, arrow = true, external = false } = Astro.props;
+---
+<a href={href} class:list={['tlink', cls]} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span class="tlink__label"><slot /></span>
+  {arrow && <Arrow class="tlink__arrow" direction={external ? 'up-right' : 'right'} />}
+</a>
+<style>
+  .tlink { display: inline-flex; align-items: center; gap: 0.75rem; padding-block: 0.5rem; font-size: var(--fs-nav); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tlink__label { position: relative; padding-bottom: 0.3rem; }
+  .tlink__label::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+    transform-origin: right; transition: transform var(--dur-base) var(--ease-out);
+  }
+  .tlink:hover .tlink__label::after { transform: scaleX(0); transform-origin: right; animation: underline 0.9s var(--ease-out) forwards; }
+  @keyframes underline { 0% { transform: scaleX(1); transform-origin: right; } 45% { transform: scaleX(0); transform-origin: right; } 46% { transform-origin: left; } 100% { transform: scaleX(1); transform-origin: left; } }
+  .tlink :global(.tlink__arrow) { width: 1.5rem; transition: transform var(--dur-base) var(--ease-out); }
+  .tlink:hover :global(.tlink__arrow) { transform: translateX(5px); }
+</style>

@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import ConceptBadge from '../components/layout/ConceptBadge.astro';
+import MobileBar from '../components/layout/MobileBar.astro';
+import { site, isDemo, mapsLink } from '../data/site';
+import { openingHours } from '../data/opening-hours';
+import { languages, langs, path, type Lang, type RouteKey } from '../i18n/config';
+import { t } from '../i18n/ui';
+import serifFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import serifItalicFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2?url';
+import sansFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+
+interface Props { lang: Lang; routeKey: RouteKey; }
+const { lang, routeKey } = Astro.props;
+const meta = t(lang).meta[routeKey];
+const base = site.url;
+const abs = (p: string) => new URL(p, base).toString();
+const ogImage = abs('/og-image.jpg');
+
+// Structured data alleen met echte bedrijfsgegevens (adres bekend) én in productiemodus.
+const jsonLd = !isDemo && site.address ? {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: site.name,
+  url: base,
+  image: ogImage,
+  servesCuisine: ['Coffee', 'Lunch'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressRegion: site.region,
+    addressCountry: site.country,
+  },
+  hasMap: mapsLink(site.address),
+  ...(openingHours.length ? { openingHours: openingHours.map((r) => r.schema) } : {}),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  ...(site.instagram ? { sameAs: [site.instagram.url] } : {}),
+} : null;
+---
+<!doctype html>
+<html lang={languages[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {isDemo && <meta name="robots" content="noindex, nofollow" />}
+    {site.domainConfirmed && <link rel="canonical" href={abs(path(routeKey, lang))} />}
+    {langs.map((l) => <link rel="alternate" hreflang={languages[l].htmlLang.slice(0, 2)} href={abs(path(routeKey, l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(path(routeKey, 'nl'))} />
+
+    <!-- Fonts vooraf laden: voorkomt verspringende koppen (CLS) bij het inladen -->
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifItalicFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#E3D8CD" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" sizes="any" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={abs(path(routeKey, lang))} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      // Animaties alleen activeren als JS werkt én de bezoeker geen reduced motion wil.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(lang).common.skip}</a>
+    <Header lang={lang} routeKey={routeKey} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} routeKey={routeKey} />
+    <ConceptBadge lang={lang} />
+    <MobileBar lang={lang} routeKey={routeKey} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

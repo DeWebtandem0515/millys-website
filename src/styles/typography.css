@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Typografie — modemagazine: grote, lichte serif + rustige grotesk
+   ========================================================================== */
+.serif { font-family: var(--font-serif); }
+
+.t-hero, .t-display, .t-h2, .t-h3, .t-h4 {
+  font-family: var(--font-serif);
+  font-weight: 330;
+  letter-spacing: -0.015em;
+  line-height: var(--lh-heading);
+  font-feature-settings: 'liga', 'dlig', 'kern';
+}
+.t-hero { font-size: var(--fs-hero); line-height: var(--lh-tight); letter-spacing: -0.028em; font-weight: 300; }
+.t-display { font-size: var(--fs-display); line-height: 0.96; letter-spacing: -0.022em; font-weight: 300; }
+.t-h2 { font-size: var(--fs-h2); line-height: 1; letter-spacing: -0.02em; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.05; }
+.t-h4 { font-size: var(--fs-h4); line-height: 1.15; font-weight: 400; letter-spacing: -0.005em; }
+
+/* Cursieve accenten: het merk “spreekt” in italic */
+.t-hero em, .t-display em, .t-h2 em, .t-h3 em, .t-h4 em, em.accent {
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.t-nav { font-size: var(--fs-nav); font-weight: 500; letter-spacing: var(--tracking-nav); }
+.t-lead { font-size: var(--fs-body-lg); line-height: 1.6; max-width: var(--measure); }
+.t-body { font-size: var(--fs-body); max-width: var(--measure); }
+.t-small { font-size: var(--fs-small); line-height: 1.55; }
+.t-muted { color: var(--fg-muted); }
+.t-number { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; }
+
+/* Regels voor regel-reveals: overflow verbergt de beweging, padding houdt descenders/italics heel */
+.line { display: block; overflow: hidden; padding-block: 0.04em 0.12em; margin-block: -0.04em -0.12em; padding-inline: 0.06em; margin-inline: -0.06em; }
+.line__inner { display: block; will-change: transform; }
+
+.balance { text-wrap: balance; }
+.pretty { text-wrap: pretty; }

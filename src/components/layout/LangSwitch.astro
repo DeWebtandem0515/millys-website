@@ -1,0 +1,31 @@
+---
+import { langs, languages, path, type Lang, type RouteKey } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; routeKey: RouteKey; class?: string; }
+const { lang, routeKey, class: cls } = Astro.props;
+---
+<nav class:list={['lang', cls]} aria-label={t(lang).common.langSwitch}>
+  {langs.map((l, i) => (
+    <>
+      {i > 0 && <span class="lang__sep" aria-hidden="true">/</span>}
+      <a
+        href={path(routeKey, l)}
+        hreflang={languages[l].htmlLang}
+        lang={languages[l].htmlLang}
+        aria-current={l === lang ? 'true' : undefined}
+        class="lang__link"
+        data-lang-link={l}
+      >
+        <span aria-hidden="true">{languages[l].short}</span>
+        <span class="visually-hidden">{languages[l].label}</span>
+      </a>
+    </>
+  ))}
+</nav>
+<style>
+  .lang { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; }
+  .lang__link { display: inline-grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; opacity: 0.72; transition: opacity var(--dur-fast); }
+  .lang__link:hover, .lang__link[aria-current='true'] { opacity: 1; }
+  .lang__link[aria-current='true'] span:first-child { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .lang__sep { opacity: 0.35; }
+</style>

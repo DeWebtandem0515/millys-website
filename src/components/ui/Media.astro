@@ -1,0 +1,34 @@
+---
+import Img from './Img.astro';
+interface Props {
+  name: string;
+  alt: string;
+  ratio?: string;
+  sizes?: string;
+  priority?: boolean;
+  shape?: 'rect' | 'arch';
+  reveal?: boolean;
+  parallax?: number;
+  focal?: string;
+  delay?: number;
+  class?: string;
+  caption?: string;
+  captionRight?: string;
+}
+const {
+  name, alt, ratio = '3 / 4', sizes = '100vw', priority = false, shape = 'rect',
+  reveal = true, parallax, focal, delay, class: cls, caption, captionRight,
+} = Astro.props;
+const style = [`--ratio:${ratio}`, focal && `--focal:${focal}`, delay && `--delay:${delay}ms`].filter(Boolean).join(';');
+---
+<figure class:list={['media-figure', cls]} data-reveal={reveal ? 'clip' : undefined}>
+  <div class:list={['media', `media--${shape}`]} style={style}>
+    <div class="media__inner" data-parallax={parallax}>
+      <Img name={name} alt={alt} sizes={sizes} priority={priority} />
+    </div>
+    <slot />
+  </div>
+  {(caption || captionRight) && (
+    <figcaption class="media-caption"><span>{caption}</span>{captionRight && <span>{captionRight}</span>}</figcaption>
+  )}
+</figure>

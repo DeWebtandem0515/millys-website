@@ -1,0 +1,14 @@
+---
+/** Klein editorial label in hoofdletters, optioneel met brandmark-lusje. */
+import Flourish from '../brand/Flourish.astro';
+interface Props { class?: string; flourish?: boolean; as?: 'p' | 'span' | 'div'; }
+const { class: cls, flourish = false, as: Tag = 'p' } = Astro.props;
+---
+<Tag class:list={['t-label', 'label', cls]} data-reveal="fade">
+  {flourish && <Flourish class="label__flourish" />}
+  <span><slot /></span>
+</Tag>
+<style>
+  .label { display: inline-flex; align-items: center; gap: 0.75rem; }
+  .label :global(.label__flourish) { width: 1.9rem; flex: none; }
+</style>

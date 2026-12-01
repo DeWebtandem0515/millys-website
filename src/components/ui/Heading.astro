@@ -1,0 +1,22 @@
+---
+/**
+ * Editorial kop. Regels worden afzonderlijk geanimeerd; *woord* wordt cursief.
+ */
+interface Props {
+  lines: readonly string[];
+  as?: 'h1' | 'h2' | 'h3' | 'p';
+  size?: 'hero' | 'display' | 'h2' | 'h3' | 'h4';
+  class?: string;
+  reveal?: boolean;
+  delay?: number;
+  id?: string;
+}
+const { lines, as: Tag = 'h2', size = 'h2', class: cls, reveal = true, delay = 0, id } = Astro.props;
+const toHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<em>$1</em>');
+---
+<Tag id={id} class:list={[`t-${size}`, cls]} data-reveal={reveal ? 'lines' : undefined} style={delay ? `--delay:${delay}ms` : undefined}>
+  {lines.map((line, i) => (
+    <span class="line" style={`--i:${i}`}><span class="line__inner" set:html={toHtml(line)} /></span>
+  ))}
+</Tag>

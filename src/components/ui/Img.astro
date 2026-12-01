@@ -1,0 +1,27 @@
+---
+import meta from '../../data/images.json';
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+}
+const { name, alt, sizes = '100vw', priority = false, class: cls } = Astro.props;
+const m = (meta as Record<string, { w: number; h: number; widths: number[] }>)[name];
+if (!m) throw new Error(`Onbekende afbeelding: ${name}`);
+const srcset = m.widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(', ');
+const fallback = m.widths[Math.min(1, m.widths.length - 1)];
+---
+<img
+  src={`/images/${name}-${fallback}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={m.w}
+  height={m.h}
+  alt={alt}
+  class={cls}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+/>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Heading from '../components/ui/Heading.astro';
+import Button from '../components/ui/Button.astro';
+import Brandmark from '../components/brand/Brandmark.astro';
+---
+<BaseLayout lang="nl" routeKey="home">
+  <section class="nf surface-cream">
+    <div class="container nf__inner">
+      <Brandmark class="nf__mark" />
+      <Heading lines={['Deze pagina is', '*even koffie halen.*']} as="h1" size="display" />
+      <p class="t-lead">Sorry — deze pagina bestaat niet (meer). / This page doesn’t exist.</p>
+      <Button href="/">Terug naar Milly’s</Button>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { min-height: 80svh; display: grid; place-items: center; padding-top: var(--header-h); }
+  .nf__inner { display: grid; justify-items: center; text-align: center; gap: 1.75rem; }
+  .nf :global(.nf__mark) { width: 5rem; color: var(--color-dusty-rose); }
+</style>

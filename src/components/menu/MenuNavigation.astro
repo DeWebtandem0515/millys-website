@@ -1,0 +1,27 @@
+---
+import { categories } from '../../data/menu';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<nav class="mnavbar" aria-label={t(lang).menu.jump} data-menu-nav>
+  <div class="container">
+    <ol class="mnavbar__track" role="list">
+      {categories.map((c, i) => (
+        <li><a href={`#${c.id}`}><span class="t-number">0{i + 1}</span><span>{c.name[lang]}</span></a></li>
+      ))}
+    </ol>
+  </div>
+</nav>
+<style>
+  .mnavbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--color-cream) 96%, transparent); backdrop-filter: blur(6px); border-block: 1px solid var(--line); transition: top var(--dur-base) var(--ease-out); }
+  :global(body:has(.header.is-scrolled:not(.is-hidden))) .mnavbar { top: var(--header-h); }
+  .mnavbar__track { display: flex; gap: clamp(1.25rem, 3vw, 3rem); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .mnavbar__track::-webkit-scrollbar { display: none; }
+  .mnavbar a { position: relative; display: inline-flex; align-items: baseline; gap: 0.5rem; padding-block: 1.1rem; white-space: nowrap; font-size: var(--fs-nav); font-weight: 500; letter-spacing: 0.06em; color: var(--fg-muted); transition: color var(--dur-fast); }
+  .mnavbar a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.55rem; height: 1px; background: var(--color-espresso); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+  .mnavbar a:hover, .mnavbar a.is-active { color: var(--color-espresso); }
+  .mnavbar a.is-active::after { transform: scaleX(1); }
+  .mnavbar .t-number { font-size: 0.95rem; }
+</style>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Heading from '../ui/Heading.astro';
+import Label from '../ui/Label.astro';
+import Media from '../ui/Media.astro';
+import TextLink from '../ui/TextLink.astro';
+import CtaBand from '../ui/CtaBand.astro';
+import Stamp from '../brand/Stamp.astro';
+import { site, mapsLink } from '../../data/site';
+import { openingHours } from '../../data/opening-hours';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const v = t(lang).visit;
+const c = t(lang).common;
+---
+<BaseLayout lang={lang} routeKey="visit">
+  <PageHeader id="visit-title" eyebrow={v.eyebrow} title={v.title} lead={v.lead}
+    image="sneek-waterpoort" imageAlt={v.imageAlt} detail="life-cheers" detailAlt={t(lang).home.lifestyle.detailAlt}>
+    {site.address && <TextLink href={mapsLink(site.address)} external>{v.route}</TextLink>}
+  </PageHeader>
+
+  <section class="soon surface-rose" aria-labelledby="soon-title">
+    <div class="container soon__inner">
+      <Stamp text={t(lang).home.hero.stamp} class="soon__stamp" />
+      <Label>{v.soonEyebrow}</Label>
+      <Heading id="soon-title" lines={v.soonTitle} size="hero" class="soon__title" />
+      <p class="t-lead" data-reveal="fade">{v.soonBody}</p>
+    </div>
+  </section>
+
+  <section class="info section surface-cream" aria-labelledby="info-title">
+    <div class="container grid info__grid">
+      <h2 id="info-title" class="t-h2 info__title" data-reveal="fade">{v.infoTitle}</h2>
+      <dl class="info__list">
+        {v.info.map((row) => (
+          <div class="info__row">
+            <dt class="t-label">{row.label}</dt>
+            <dd>
+              {row.key === 'address' && site.address ? (
+                <>
+                  <span class="serif info__value">{site.address.street}, {site.address.postalCode} {site.address.city}</span>
+                  <TextLink href={mapsLink(site.address)} external>{v.route}</TextLink>
+                </>
+              ) : row.key === 'hours' && openingHours.length ? (
+                <span class="info__hours">{openingHours.map((h) => <span><span>{h.days[lang]}</span><span>{h.hours}</span></span>)}</span>
+              ) : row.key === 'contact' && (site.email || site.phone) ? (
+                <span class="info__contact">
+                  {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+                  {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+                </span>
+              ) : (
+                <span class="serif info__value info__value--tbc">{v.tbcLong}</span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="why surface-paper section" aria-labelledby="why-title">
+    <div class="container grid why__grid">
+      <div class="why__media"><Media name="about-pourover" alt={t(lang).about.pourAlt} ratio="3 / 4" shape="arch" sizes="(min-width: 900px) 28vw, 70vw" parallax={0.08} /></div>
+      <div class="why__text">
+        <Heading id="why-title" lines={v.sneekTitle} size="display" />
+        <p class="t-lead" data-reveal="fade">{v.sneekBody}</p>
+        {!site.instagram && <p class="t-small t-muted">{c.instagramSoon}</p>}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={t(lang).menu.ctaTitle} primary={{ href: path('menu', lang), label: t(lang).home.hero.ctaSecondary }} />
+</BaseLayout>
+<style>
+  .soon { padding-block: var(--space-2xl); overflow: hidden; }
+  .soon__inner { position: relative; display: grid; justify-items: center; text-align: center; gap: 1.5rem; }
+  .soon :global(.soon__title em) { color: var(--color-espresso); }
+  .soon__inner :global(.soon__stamp) { position: absolute; right: var(--gutter); top: 0; color: var(--color-espresso); }
+  .info__grid { align-items: start; }
+  .info__title { grid-column: 1 / span 4; font-style: italic; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .info__list { grid-column: 6 / span 7; border-top: 1px solid var(--line); }
+  .info__row { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; align-items: baseline; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+  .info__row dd { margin: 0; display: grid; gap: 0.5rem; justify-items: start; }
+  .info__value { font-size: var(--fs-h4); line-height: 1.2; }
+  .info__value--tbc { font-style: italic; color: var(--fg-muted); }
+  .info__hours > span { display: flex; justify-content: space-between; gap: 2rem; }
+  .info__contact { display: grid; gap: 0.25rem; }
+  .why__grid { align-items: center; row-gap: 3rem; }
+  .why__media { grid-column: 2 / span 4; }
+  .why__text { grid-column: 7 / span 5; display: grid; gap: 1.75rem; }
+  @media (max-width: 899px) {
+    .info__title, .info__list, .why__media, .why__text { grid-column: 1 / -1; position: static; }
+    .info__list { margin-top: 2rem; }
+    .info__row { grid-template-columns: 1fr; gap: 0.4rem; }
+    .why__media { max-width: 75%; }
+    .soon__inner :global(.soon__stamp) { position: static; }
+  }
+</style>

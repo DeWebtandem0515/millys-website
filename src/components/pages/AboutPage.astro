@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import Heading from '../ui/Heading.astro';
+import Label from '../ui/Label.astro';
+import Media from '../ui/Media.astro';
+import CtaBand from '../ui/CtaBand.astro';
+import Brandmark from '../brand/Brandmark.astro';
+import { isDemo } from '../../data/site';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const a = t(lang).about;
+---
+<BaseLayout lang={lang} routeKey="about">
+  <PageHeader id="about-title" eyebrow={a.eyebrow} title={a.title} lead={a.lead}
+    image="about-interior" imageAlt={a.imageAlt} detail="about-pourover" detailAlt={a.pourAlt} />
+
+  <section class="phil section surface-paper" aria-labelledby="phil-title">
+    <div class="container grid phil__grid">
+      <div class="phil__head">
+        <Label>{a.philosophyEyebrow}</Label>
+        <Heading id="phil-title" lines={a.philosophyTitle} size="display" />
+      </div>
+      <ol class="phil__list" role="list">
+        {a.principles.map((p, i) => (
+          <li class="phil__item" data-reveal="fade" style={`--delay:${i * 120}ms`}>
+            <span class="phil__num serif" aria-hidden="true">{['i.', 'ii.', 'iii.'][i]}</span>
+            <div>
+              <h3 class="t-h3">{p.title}</h3>
+              <p class="t-body t-muted">{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="owner section surface-nude" aria-labelledby="owner-title">
+    <div class="container grid owner__grid">
+      <div class="owner__frame" data-reveal="fade">
+        <div class="owner__placeholder">
+          <Brandmark class="owner__mark" />
+          <p class="t-label">{a.ownerPlaceholder}</p>
+        </div>
+      </div>
+      <div class="owner__text">
+        <Label flourish>{a.ownerEyebrow}</Label>
+        <Heading id="owner-title" lines={a.ownerTitle} size="display" />
+        <p class="t-lead" data-reveal="fade">{a.ownerBody}</p>
+        {isDemo && <p class="t-label owner__flag">{t(lang).common.concept}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="ambition section surface-cream" aria-labelledby="ambition-title">
+    <div class="container grid ambition__grid">
+      <div class="ambition__text">
+        <Heading id="ambition-title" lines={a.ambitionTitle} size="display" />
+        <p class="t-lead" data-reveal="fade">{a.ambitionBody}</p>
+      </div>
+      <div class="ambition__media" data-drift="-40">
+        <Media name="about-flatlay" alt={a.flatlayAlt} ratio="1 / 1.25" sizes="(min-width: 900px) 34vw, 90vw" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={lang === 'nl' ? ['Zin in een', '*Milly’s-moment?*'] : ['Fancy a', '*Milly’s moment?*']}
+    primary={{ href: path('menu', lang), label: a.ctaMenu }} secondary={{ href: path('visit', lang), label: a.ctaVisit }} />
+</BaseLayout>
+<style>
+  .phil__grid { align-items: start; row-gap: 3rem; }
+  .phil__head { grid-column: 1 / span 5; display: grid; gap: 1.5rem; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .phil__list { grid-column: 7 / span 6; }
+  .phil__item { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+  .phil__item:nth-child(2) { margin-left: 8%; }
+  .phil__item:nth-child(3) { margin-left: 16%; }
+  .phil__item h3 { font-style: italic; margin-bottom: 0.6rem; }
+  .phil__num { font-size: 2.25rem; font-style: italic; line-height: 1; color: var(--color-taupe); }
+
+  .owner__grid { align-items: center; row-gap: 3rem; }
+  .owner__frame { grid-column: 2 / span 4; }
+  .owner__placeholder { aspect-ratio: 3 / 4; border-radius: var(--radius-arch); border: 1px dashed color-mix(in srgb, var(--color-soft-black) 45%, transparent); display: grid; place-content: center; justify-items: center; gap: 1.25rem; padding: 2rem; text-align: center; background: color-mix(in srgb, var(--color-cream) 35%, transparent); }
+  .owner__placeholder :global(.owner__mark) { width: 5.5rem; color: var(--color-espresso); }
+  .owner__text { grid-column: 7 / span 5; display: grid; gap: 1.75rem; justify-items: start; }
+  .owner__flag { border: 1px solid currentColor; padding: 0.4rem 0.7rem; }
+
+  .ambition__grid { align-items: center; row-gap: 3rem; }
+  .ambition__text { grid-column: 1 / span 6; display: grid; gap: 2rem; }
+  .ambition__media { grid-column: 8 / span 5; }
+  @media (max-width: 899px) {
+    .phil__head, .phil__list, .owner__frame, .owner__text, .ambition__text, .ambition__media { grid-column: 1 / -1; position: static; }
+    .phil__item { grid-template-columns: 3.5rem 1fr; margin-left: 0 !important; }
+    .owner__frame { max-width: 18rem; }
+  }
+</style>

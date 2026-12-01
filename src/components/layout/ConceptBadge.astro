@@ -1,0 +1,22 @@
+---
+import { isDemo } from '../../data/site';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const c = t(Astro.props.lang).common;
+---
+{isDemo && (
+  <aside class="concept-badge" aria-label={c.conceptBadge}>
+    <span class="concept-badge__dot" aria-hidden="true"></span>
+    <span class="t-label">{c.conceptBadge}</span>
+    <span class="concept-badge__tip t-small" role="tooltip">{c.conceptBadgeLong}</span>
+  </aside>
+)}
+<style>
+  .concept-badge { position: fixed; left: 1rem; bottom: 1rem; z-index: 40; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.85rem; background: var(--color-soft-black); color: var(--color-cream); border-radius: var(--radius-s); }
+  .concept-badge .t-label { font-size: 0.65rem; }
+  .concept-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-dusty-rose); }
+  .concept-badge__tip { position: absolute; left: 0; bottom: calc(100% + 0.5rem); width: 16rem; padding: 0.75rem 0.9rem; background: var(--color-soft-black); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity var(--dur-fast), transform var(--dur-fast); }
+  .concept-badge:hover .concept-badge__tip { opacity: 1; transform: none; }
+  @media (max-width: 899px) { .concept-badge { display: none; } }
+</style>

@@ -1,0 +1,27 @@
+---
+import Heading from './Heading.astro';
+import Button from './Button.astro';
+import TextLink from './TextLink.astro';
+import Brandmark from '../brand/Brandmark.astro';
+interface Props { title: readonly string[]; body?: string; primary: { href: string; label: string }; secondary?: { href: string; label: string }; }
+const { title, body, primary, secondary } = Astro.props;
+---
+<section class="cta surface-black on-dark">
+  <div class="container cta__inner">
+    <Brandmark class="cta__mark" />
+    <Heading lines={title} size="display" />
+    {body && <p class="t-lead cta__body" data-reveal="fade">{body}</p>}
+    <div class="cta__actions" data-reveal="fade">
+      <Button href={primary.href} variant="light">{primary.label}</Button>
+      {secondary && <TextLink href={secondary.href}>{secondary.label}</TextLink>}
+    </div>
+  </div>
+</section>
+<style>
+  .cta { padding-block: var(--space-2xl); text-align: center; border-bottom: 1px solid var(--line); }
+  .cta__inner { display: grid; justify-items: center; gap: 1.75rem; }
+  .cta :global(.cta__mark) { width: 4.5rem; color: var(--color-dusty-rose); }
+  .cta :global(em) { color: var(--color-dusty-rose); }
+  .cta__body { color: var(--fg-muted); }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: center; }
+</style>

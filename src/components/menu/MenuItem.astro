@@ -1,0 +1,35 @@
+---
+import { formatPrice, type MenuItem } from '../../data/menu';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { item: MenuItem; lang: Lang; }
+const { item, lang } = Astro.props;
+const m = t(lang).menu;
+const price = formatPrice(item.price, lang);
+---
+<li class="mitem">
+  <div class="mitem__head">
+    <h3 class="mitem__name">{item.name[lang]}</h3>
+    {(item.signature || item.seasonal) && (
+      <span class="mitem__tags">
+        {item.signature && <span class="mitem__tag">{m.signature}</span>}
+        {item.seasonal && <span class="mitem__tag mitem__tag--soft">{m.seasonal}</span>}
+      </span>
+    )}
+    <span class="mitem__leader" aria-hidden="true"></span>
+    <span class:list={['mitem__price', !price && 'is-tbc']}>{price ?? m.priceTbc}</span>
+  </div>
+  <p class="mitem__desc">{item.description[lang]}</p>
+</li>
+<style>
+  .mitem { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
+  .mitem__head { display: flex; align-items: baseline; gap: 0.85rem; flex-wrap: wrap; }
+  .mitem__name { font-family: var(--font-serif); font-size: var(--fs-h4); font-weight: 400; line-height: 1.1; }
+  .mitem__tags { display: inline-flex; gap: 0.4rem; }
+  .mitem__tag { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.25rem 0.5rem; border: 1px solid currentColor; line-height: 1; transform: translateY(-0.2em); }
+  .mitem__tag--soft { border-color: transparent; background: var(--color-dusty-rose); color: var(--color-soft-black); }
+  .mitem__leader { flex: 1; min-width: 1.5rem; border-bottom: 1px dotted color-mix(in srgb, currentColor 35%, transparent); transform: translateY(-0.3em); }
+  .mitem__price { font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+  .mitem__price.is-tbc { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--fg-muted); }
+  .mitem__desc { margin-top: 0.35rem; font-size: var(--fs-small); color: var(--fg-muted); max-width: 30rem; }
+</style>

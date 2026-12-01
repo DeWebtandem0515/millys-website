@@ -1,0 +1,40 @@
+---
+/**
+ * Vaste actiebalk op mobiel: menu en bezoekinformatie altijd binnen duimbereik.
+ * Verschijnt na het scrollen voorbij de hero. Geen routeknop zolang er geen bevestigd adres is.
+ */
+import Arrow from '../ui/Arrow.astro';
+import { site, mapsLink, isDemo } from '../../data/site';
+import { path, type Lang, type RouteKey } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { navPrimary, navSecondary } from '../../data/navigation';
+interface Props { lang: Lang; routeKey: RouteKey; }
+const { lang, routeKey } = Astro.props;
+const menuLabel = navPrimary[0].label[lang];
+const visitLabel = navSecondary[0].label[lang];
+---
+<nav class="mbar" aria-label={lang === 'nl' ? 'Snelkoppelingen' : 'Quick links'} data-mbar>
+  {routeKey !== 'menu' && <a href={path('menu', lang)} class="mbar__link">{menuLabel}<Arrow class="mbar__arrow" /></a>}
+  {site.address ? (
+    <a href={mapsLink(site.address)} class="mbar__link" target="_blank" rel="noopener">{t(lang).visit.route}<Arrow class="mbar__arrow" direction="up-right" /></a>
+  ) : routeKey !== 'visit' && (
+    <a href={path('visit', lang)} class="mbar__link">{visitLabel}<Arrow class="mbar__arrow" /></a>
+  )}
+  {isDemo && <span class="mbar__concept t-label" title={t(lang).common.conceptBadgeLong}>{t(lang).common.concept}</span>}
+</nav>
+<style>
+  .mbar { display: none; }
+  @media (max-width: 899px) {
+    .mbar {
+      position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 45;
+      display: flex; align-items: stretch; background: var(--color-espresso); color: var(--color-cream); border-radius: var(--radius-s);
+      transform: translateY(160%); transition: transform var(--dur-base) var(--ease-out);
+    }
+    .mbar.is-visible { transform: none; }
+    :global(html.menu-open) .mbar { transform: translateY(160%); }
+    .mbar__link { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.25rem; padding-inline: 1.1rem; font-size: var(--fs-nav); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .mbar__link + .mbar__link { border-left: 1px solid color-mix(in srgb, var(--color-cream) 22%, transparent); }
+    .mbar :global(.mbar__arrow) { width: 1.25rem; }
+    .mbar__concept { display: flex; align-items: center; padding-inline: 0.85rem; font-size: 0.58rem; background: var(--color-dusty-rose); color: var(--color-soft-black); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+  }
+</style>

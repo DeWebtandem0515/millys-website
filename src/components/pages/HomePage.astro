@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../home/Hero.astro';
+import BrandStrip from '../brand/BrandStrip.astro';
+import Introduction from '../home/Introduction.astro';
+import ProductCategories from '../home/ProductCategories.astro';
+import SignatureSpotlight from '../home/SignatureSpotlight.astro';
+import LifestyleEditorial from '../home/LifestyleEditorial.astro';
+import MomentsGallery from '../home/MomentsGallery.astro';
+import VisitSection from '../home/VisitSection.astro';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<BaseLayout lang={lang} routeKey="home">
+  <Hero lang={lang} />
+  <BrandStrip items={t(lang).home.strip} />
+  <Introduction lang={lang} />
+  <ProductCategories lang={lang} />
+  <SignatureSpotlight lang={lang} />
+  <LifestyleEditorial lang={lang} />
+  <MomentsGallery lang={lang} />
+  <VisitSection lang={lang} />
+</BaseLayout>

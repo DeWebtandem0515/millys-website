@@ -1,0 +1,12 @@
+---
+/** Het losse beeldmerk (de “m” met lus), origineel uit brandmerk.pdf. */
+import mark from '../../assets/brand/brandmark.svg?raw';
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const raw = mark.replace(/ role="img" aria-label="[^"]*"/, '').replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+<span class:list={['brandmark', cls]} set:html={raw} />
+<style>
+  .brandmark { display: inline-block; line-height: 0; }
+  .brandmark :global(svg) { width: 100%; height: auto; }
+</style>

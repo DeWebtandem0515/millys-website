@@ -1,0 +1,132 @@
+---
+import Logo from '../brand/Logo.astro';
+import Brandmark from '../brand/Brandmark.astro';
+import LangSwitch from './LangSwitch.astro';
+import { navPrimary, navSecondary, navAll } from '../../data/navigation';
+import { site } from '../../data/site';
+import { path, type Lang, type RouteKey } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; routeKey: RouteKey; }
+const { lang, routeKey } = Astro.props;
+const c = t(lang).common;
+---
+<header class="header" data-header>
+  <div class="header__bar container">
+    <nav class="header__nav header__nav--left" aria-label="Primair">
+      {navPrimary.map((item) => (
+        <a href={path(item.key, lang)} class="header__link t-nav" aria-current={item.key === routeKey ? 'page' : undefined}>{item.label[lang]}</a>
+      ))}
+    </nav>
+
+    <a href={path('home', lang)} class="header__logo" aria-label={c.home}>
+      <Logo variant="full" decorative />
+    </a>
+
+    <div class="header__nav header__nav--right">
+      {navSecondary.map((item) => (
+        <a href={path(item.key, lang)} class="header__link t-nav" aria-current={item.key === routeKey ? 'page' : undefined}>{item.label[lang]}</a>
+      ))}
+      {site.instagram && (
+        <a href={site.instagram.url} class="header__link t-nav" target="_blank" rel="noopener">Instagram</a>
+      )}
+      <LangSwitch lang={lang} routeKey={routeKey} />
+    </div>
+
+    <div class="header__mobile">
+      <LangSwitch lang={lang} routeKey={routeKey} />
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
+        <span class="t-nav">{c.menuButton}</span>
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="visually-hidden">{c.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav surface-espresso on-dark" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+  <div class="mnav__top container">
+    <a href={path('home', lang)} class="mnav__logo" aria-label={c.home}><Logo variant="full" decorative /></a>
+    <button class="mnav__close" type="button" data-menu-close>
+      <span class="t-nav">{c.close}</span>
+      <span class="mnav__x" aria-hidden="true"></span>
+      <span class="visually-hidden">{c.menuClose}</span>
+    </button>
+  </div>
+  <nav class="mnav__nav container" aria-label="Mobiel">
+    <ol role="list">
+      {navAll.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={path(item.key, lang)} aria-current={item.key === routeKey ? 'page' : undefined}>
+            <span class="mnav__num t-number">0{i + 1}</span>
+            <span class="mnav__label">{item.label[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="mnav__foot container">
+    <p class="t-label">{c.openingSoon}</p>
+    {site.instagram ? <a class="t-label" href={site.instagram.url} target="_blank" rel="noopener">Instagram</a> : <p class="t-label mnav__muted">{c.instagramSoon}</p>}
+    <LangSwitch lang={lang} routeKey={routeKey} />
+    <Brandmark class="mnav__mark" />
+  </div>
+</div>
+
+<style>
+  .header {
+    position: fixed; inset: 0 0 auto; z-index: 50; color: var(--color-espresso);
+    transition: background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  }
+  .header.is-scrolled { background: color-mix(in srgb, var(--color-cream) 94%, transparent); backdrop-filter: blur(6px); box-shadow: 0 1px 0 var(--line); }
+  .header.is-hidden { transform: translateY(-100%); }
+  .header__bar { height: var(--header-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+  .header__nav { display: flex; align-items: center; gap: clamp(1.25rem, 2.4vw, 2.75rem); }
+  .header__nav--right { justify-content: flex-end; }
+  .header__link { position: relative; padding-block: 0.6rem; }
+  .header__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--dur-base) var(--ease-out); }
+  .header__link:hover::after, .header__link[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+  .header__logo { display: block; width: clamp(6.5rem, 5rem + 5vw, 9.5rem); padding-block: 0.4rem; transition: width var(--dur-base) var(--ease-out); }
+  .header.is-scrolled .header__logo { width: clamp(6rem, 5rem + 3.5vw, 8rem); }
+  .header__mobile { display: none; }
+
+  .burger { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; padding-inline: 0.25rem; }
+  .burger__lines { display: grid; gap: 6px; width: 1.6rem; }
+  .burger__lines i { display: block; height: 1px; background: currentColor; }
+  .burger__lines i:last-child { width: 65%; justify-self: end; }
+
+  @media (max-width: 899px) {
+    .header__nav { display: none; }
+    .header__bar { grid-template-columns: auto 1fr; }
+    .header__logo { grid-column: 1; width: 7.25rem; }
+    .header.is-scrolled .header__logo { width: 6.5rem; }
+    .header__mobile { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; }
+  }
+
+  /* Mobiel menu */
+  .mnav { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; overflow-y: auto; }
+  .mnav[hidden] { display: none; }
+  .mnav__top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
+  .mnav__logo { width: 7.25rem; display: block; }
+  .mnav__close { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 2.75rem; }
+  .mnav__x { position: relative; width: 1.4rem; height: 1.4rem; }
+  .mnav__x::before, .mnav__x::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transform: rotate(45deg); }
+  .mnav__x::after { transform: rotate(-45deg); }
+  .mnav__nav { flex: 1; display: flex; align-items: center; padding-block: 2rem; }
+  .mnav__nav ol { width: 100%; }
+  .mnav__nav li { border-top: 1px solid var(--line); }
+  .mnav__nav li:last-child { border-bottom: 1px solid var(--line); }
+  .mnav__nav a { display: flex; align-items: baseline; gap: 1.25rem; padding-block: 0.9rem; }
+  .mnav__label { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2.6rem, 11vw, 4.5rem); line-height: 1; letter-spacing: -0.02em; }
+  .mnav__nav a[aria-current='page'] .mnav__label { font-style: italic; }
+  .mnav__num { color: var(--color-dusty-rose); }
+  .mnav__foot { display: grid; gap: 0.9rem; padding-block: 1.5rem 2rem; position: relative; }
+  .mnav__muted { opacity: 0.7; }
+  .mnav :global(.mnav__mark) { position: absolute; right: var(--gutter); bottom: 2rem; width: 4.5rem; color: var(--color-dusty-rose); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mnav.is-open { animation: mnav-in 0.6s var(--ease-out) both; }
+    .mnav.is-open li { animation: mnav-item 0.8s var(--ease-out) both; animation-delay: calc(120ms + var(--i) * 70ms); }
+    @keyframes mnav-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes mnav-item { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  }
+</style>

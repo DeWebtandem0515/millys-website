@@ -1,0 +1,42 @@
+---
+/** Editorial paginaheader voor de subpagina's: grote kop links, beeld rechts. */
+import Heading from './Heading.astro';
+import Label from './Label.astro';
+import Media from './Media.astro';
+interface Props {
+  eyebrow: string; title: readonly string[]; lead: string;
+  image: string; imageAlt: string; detail?: string; detailAlt?: string; id: string;
+}
+const { eyebrow, title, lead, image, imageAlt, detail, detailAlt, id } = Astro.props;
+---
+<section class="phead surface-cream" aria-labelledby={id}>
+  <div class="container grid phead__grid">
+    <div class="phead__text">
+      <Label flourish>{eyebrow}</Label>
+      <Heading id={id} lines={title} as="h1" size="hero" class="phead__title" delay={100} />
+      <p class="t-lead" data-reveal="fade" style="--delay:500ms">{lead}</p>
+      <slot />
+    </div>
+    <div class="phead__visual">
+      <Media name={image} alt={imageAlt} ratio="4 / 5" priority sizes="(min-width: 900px) 36vw, 80vw" parallax={0.06} />
+      {detail && detailAlt && (
+        <Media name={detail} alt={detailAlt} ratio="3 / 4" shape="arch" delay={300} sizes="(min-width: 900px) 14vw, 36vw" class="phead__detail" />
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .phead { padding-top: calc(var(--header-h) + var(--space-xl)); padding-bottom: var(--space-xl); overflow: hidden; }
+  .phead__grid { align-items: end; }
+  .phead__text { grid-column: 1 / span 7; display: grid; gap: 1.75rem; justify-items: start; padding-bottom: var(--space-l); position: relative; z-index: 2; }
+  .phead :global(.phead__title .line:nth-child(2)) { padding-left: 0.9em; }
+  .phead__visual { grid-column: 8 / span 5; position: relative; }
+  .phead__visual :global(.phead__detail) { position: absolute; width: 38%; left: -26%; bottom: -8%; }
+  .phead__visual :global(.phead__detail .media) { box-shadow: 0 0 0 10px var(--color-cream); }
+  @media (max-width: 899px) {
+    .phead { padding-top: calc(var(--header-h) + 1.5rem); }
+    .phead__text, .phead__visual { grid-column: 1 / -1; }
+    .phead__visual { margin: 1rem calc(-1 * var(--gutter)) 0 22%; }
+    .phead__visual :global(.phead__detail) { left: -30%; width: 44%; }
+  }
+</style>

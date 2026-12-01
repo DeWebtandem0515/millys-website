@@ -1,0 +1,31 @@
+---
+import Flourish from './Flourish.astro';
+interface Props { items: readonly string[]; }
+const { items } = Astro.props;
+const seq = [...items, ...items];
+---
+<section class="strip surface-espresso" aria-label={items.join(' — ')}>
+  <div class="strip__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="strip__group">
+        {seq.map((item) => (
+          <span class="strip__item"><span class="t-label">{item}</span><Flourish class="strip__sep" /></span>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .strip { overflow: hidden; padding-block: 1.15rem; border-block: 1px solid var(--color-espresso-deep); }
+  .strip__track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+  .strip:hover .strip__track { animation-play-state: paused; }
+  .strip__group { display: flex; flex: none; }
+  .strip__item { display: inline-flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem; white-space: nowrap; }
+  .strip__item .t-label { font-size: 0.78rem; letter-spacing: 0.28em; }
+  .strip :global(.strip__sep) { width: 2.1rem; color: var(--color-dusty-rose); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .strip__track { animation: none; width: auto; justify-content: center; }
+    .strip__group + .strip__group { display: none; }
+  }
+</style>

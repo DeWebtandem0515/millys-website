@@ -1,0 +1,57 @@
+---
+import Heading from '../ui/Heading.astro';
+import Media from '../ui/Media.astro';
+import Label from '../ui/Label.astro';
+import TextLink from '../ui/TextLink.astro';
+import Flourish from '../brand/Flourish.astro';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const l = t(lang).home.lifestyle;
+---
+<section class="life surface-espresso on-dark" aria-labelledby="life-title">
+  <div class="life__grid grid">
+    <div class="life__main">
+      <Media name="life-table" alt={l.imageAlt} ratio="4 / 5.4" sizes="(min-width: 900px) 50vw, 100vw" parallax={0.08} focal="45% 55%" />
+    </div>
+    <div class="life__detail" data-drift="-50">
+      <Media name="life-cheers" alt={l.detailAlt} ratio="1 / 1.15" sizes="(min-width: 900px) 22vw, 50vw" delay={200} focal="50% 45%" />
+    </div>
+    <div class="life__text">
+      <Label>{l.eyebrow}</Label>
+      <Heading id="life-title" lines={l.title} size="display" class="life__title" />
+      <div class="life__copy" data-reveal="fade">
+        <p class="t-lead">{l.body}</p>
+        <blockquote class="life__quote serif">
+          <Flourish class="life__flourish" />
+          <p>{l.quote}</p>
+        </blockquote>
+        <TextLink href={path('about', lang)}>{l.cta}</TextLink>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .life { position: relative; overflow: hidden; padding-bottom: var(--space-2xl); }
+  .life__grid { max-width: var(--container); margin-inline: auto; padding-right: var(--gutter); align-items: start; }
+  .life__main { grid-column: 1 / span 6; grid-row: 1; }
+  .life__detail { grid-column: 6 / span 3; grid-row: 1; margin-top: 62%; z-index: 2; }
+  .life__detail :global(.media) { box-shadow: 0 0 0 clamp(6px, 0.7vw, 10px) var(--color-espresso); }
+  .life__text { grid-column: 9 / span 4; grid-row: 1; padding-top: var(--space-2xl); display: grid; gap: 1.75rem; }
+  .life :global(.life__title) { color: var(--color-cream); }
+  .life :global(.life__title em) { color: var(--color-dusty-rose); }
+  .life__copy { display: grid; gap: 2rem; justify-items: start; }
+  .life__quote { font-size: var(--fs-h4); font-style: italic; line-height: 1.25; padding-block: 1.5rem; border-block: 1px solid var(--line); }
+  .life :global(.life__flourish) { width: 2.25rem; color: var(--color-dusty-rose); margin-bottom: 0.75rem; }
+  @media (max-width: 1100px) and (min-width: 900px) {
+    .life__text { grid-column: 8 / span 5; }
+    .life__detail { grid-column: 5 / span 3; }
+  }
+  @media (max-width: 899px) {
+    .life__grid { padding-right: 0; }
+    .life__main { grid-column: 1 / span 10; grid-row: 1; }
+    .life__detail { grid-column: 7 / span 6; margin-top: 0; grid-row: 2; margin-top: -30%; margin-right: var(--gutter); }
+    .life__text { grid-column: 1 / -1; grid-row: 3; padding: var(--space-xl) var(--gutter) 0; }
+  }
+</style>

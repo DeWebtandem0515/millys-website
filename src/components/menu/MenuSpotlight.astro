@@ -1,0 +1,36 @@
+---
+import Heading from '../ui/Heading.astro';
+import Media from '../ui/Media.astro';
+import Label from '../ui/Label.astro';
+import Brandmark from '../brand/Brandmark.astro';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const s = t(lang).menu.spotlight;
+---
+<aside class="mspot surface-rose" aria-label={s.eyebrow}>
+  <div class="container grid mspot__grid">
+    <div class="mspot__media"><Media name="menu-matcha" alt={s.alt} ratio="4 / 5" shape="arch" sizes="(min-width: 900px) 30vw, 70vw" parallax={0.08} /></div>
+    <div class="mspot__text">
+      <Label flourish>{s.eyebrow}</Label>
+      <Heading lines={s.title} size="display" as="p" />
+      <p class="t-body">{s.body}</p>
+      <p class="t-label mspot__concept">{t(lang).common.concept}</p>
+    </div>
+    <Brandmark class="mspot__mark" />
+  </div>
+</aside>
+<style>
+  .mspot { padding-block: var(--space-2xl); overflow: hidden; }
+  .mspot__grid { align-items: center; position: relative; }
+  .mspot__media { grid-column: 2 / span 4; }
+  .mspot__text { grid-column: 7 / span 5; display: grid; gap: 1.5rem; justify-items: start; }
+  .mspot__concept { border: 1px solid currentColor; padding: 0.4rem 0.7rem; }
+  .mspot :global(.mspot__mark) { position: absolute; right: var(--gutter); bottom: 0; width: 5rem; color: var(--color-espresso); }
+  @media (max-width: 899px) {
+    .mspot__media { grid-column: 1 / span 9; }
+    .mspot__text { grid-column: 1 / -1; margin-top: 2.5rem; }
+    .mspot :global(.mspot__mark) { display: none; }
+  }
+</style>

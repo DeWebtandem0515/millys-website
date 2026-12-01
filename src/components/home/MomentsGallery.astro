@@ -1,0 +1,75 @@
+---
+import Heading from '../ui/Heading.astro';
+import Media from '../ui/Media.astro';
+import Label from '../ui/Label.astro';
+import TextLink from '../ui/TextLink.astro';
+import { site } from '../../data/site';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const m = t(lang).home.moments;
+const c = t(lang).common;
+const tiles: { name: keyof typeof m.alts; ratio: string; drift: number; cls: string }[] = [
+  { name: 'm-window', ratio: '4 / 5', drift: 30, cls: 'a' },
+  { name: 'm-lattes', ratio: '3 / 4', drift: -40, cls: 'b' },
+  { name: 'm-topdown', ratio: '1 / 1', drift: 20, cls: 'c' },
+  { name: 'm-street', ratio: '3 / 4', drift: -25, cls: 'd' },
+  { name: 'm-cinnamon', ratio: '4 / 5', drift: 45, cls: 'e' },
+  { name: 'm-leaves', ratio: '3 / 4', drift: -30, cls: 'f' },
+  { name: 'm-cookies', ratio: '5 / 4', drift: 15, cls: 'g' },
+];
+---
+<section class="moments section surface-cream" aria-labelledby="moments-title">
+  <div class="container">
+    <header class="moments__head">
+      <Label flourish>{m.eyebrow}</Label>
+      <Heading id="moments-title" lines={m.title} size="display" class="moments__title" />
+      <p class="t-body t-muted moments__body" data-reveal="fade">{m.body}</p>
+    </header>
+
+    <div class="moments__collage" role="list">
+      {tiles.map((tile, i) => (
+        <div class={`moments__tile moments__tile--${tile.cls}`} role="listitem" data-drift={tile.drift}>
+          <Media name={tile.name} alt={m.alts[tile.name]} ratio={tile.ratio} delay={(i % 3) * 100} sizes="(min-width: 900px) 26vw, 70vw" />
+        </div>
+      ))}
+      <div class="moments__follow" data-reveal="fade">
+        <p class="t-label">{m.follow}</p>
+        {site.instagram ? (
+          <TextLink href={site.instagram.url} external>@{site.instagram.handle}</TextLink>
+        ) : <p class="serif moments__soon">{c.instagramSoon}</p>}
+      </div>
+    </div>
+    <p class="t-small t-muted moments__disclaimer">{c.illustrative}</p>
+  </div>
+</section>
+<style>
+  .moments { overflow: hidden; }
+  .moments__head { display: grid; justify-items: center; text-align: center; gap: 1.5rem; margin-bottom: var(--space-xl); }
+  .moments :global(.moments__title .line:nth-child(2)) { padding-left: 1.2em; }
+  .moments__body { max-width: 26rem; }
+  .moments__collage { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: clamp(1rem, 2vw, 2rem); align-items: start; }
+  .moments__tile--a { grid-column: 1 / span 3; margin-top: 8rem; }
+  .moments__tile--b { grid-column: 4 / span 3; }
+  .moments__tile--c { grid-column: 7 / span 2; margin-top: 14rem; }
+  .moments__tile--d { grid-column: 9 / span 4; margin-top: 3rem; }
+  .moments__tile--e { grid-column: 2 / span 3; margin-top: -6rem; }
+  .moments__tile--f { grid-column: 6 / span 3; margin-top: -2rem; }
+  .moments__tile--g { grid-column: 9 / span 3; margin-top: 2rem; }
+  .moments__follow { grid-column: 5 / span 1; grid-row: 2; align-self: center; display: none; }
+  @media (min-width: 900px) {
+    .moments__follow { display: grid; grid-column: 9 / span 4; grid-row: 3; gap: 0.75rem; padding-top: 1rem; }
+  }
+  .moments__soon { font-size: var(--fs-h4); font-style: italic; }
+  .moments__disclaimer { margin-top: var(--space-l); text-align: right; }
+  @media (max-width: 899px) {
+    .moments__head { justify-items: start; text-align: left; }
+    .moments__collage { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.9rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; align-items: flex-start; }
+    .moments__collage::-webkit-scrollbar { display: none; }
+    .moments__tile { flex: 0 0 66%; scroll-snap-align: center; margin-top: 0 !important; transform: none !important; }
+    .moments__tile:nth-child(even) { flex-basis: 54%; padding-top: 3rem; }
+    .moments__follow { display: grid; flex: 0 0 60%; gap: 0.6rem; align-self: center; }
+    .moments__disclaimer { text-align: left; }
+  }
+</style>

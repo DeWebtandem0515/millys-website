@@ -1,0 +1,37 @@
+---
+/**
+ * Primaire knop (espresso vlak) of secundaire knop (dunne rand + pijl).
+ * Rendert altijd een echte link: geen knoppen zonder functie.
+ */
+import Arrow from './Arrow.astro';
+interface Props { href: string; variant?: 'primary' | 'secondary' | 'light'; class?: string; arrow?: boolean; }
+const { href, variant = 'primary', class: cls, arrow = true } = Astro.props;
+---
+<a href={href} class:list={['btn', `btn--${variant}`, cls]}>
+  <span class="btn__label"><slot /></span>
+  {arrow && <Arrow class="btn__arrow" />}
+</a>
+<style>
+  .btn {
+    --btn-bg: var(--color-espresso); --btn-fg: var(--color-cream); --btn-line: var(--color-espresso);
+    position: relative; display: inline-flex; align-items: center; gap: 0.9rem;
+    min-height: 3.25rem; padding: 0.95rem 1.5rem 0.95rem 1.6rem;
+    font-size: var(--fs-nav); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-line);
+    border-radius: var(--radius-s); overflow: hidden; isolation: isolate;
+    transition: color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+  }
+  .btn::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-dusty-rose);
+    transform: translateY(101%); transition: transform var(--dur-base) var(--ease-out);
+  }
+  .btn:hover::before { transform: none; }
+  .btn--primary:hover { color: var(--color-soft-black); border-color: var(--color-dusty-rose); }
+  .btn--secondary { --btn-bg: transparent; --btn-fg: currentColor; --btn-line: currentColor; }
+  .btn--secondary::before { background: var(--color-espresso); }
+  .btn--secondary:hover { color: var(--color-cream); border-color: var(--color-espresso); }
+  .btn--light { --btn-bg: var(--color-cream); --btn-fg: var(--color-espresso); --btn-line: var(--color-cream); }
+  .btn--light:hover { color: var(--color-soft-black); border-color: var(--color-dusty-rose); }
+  .btn :global(.btn__arrow) { width: 1.4rem; transition: transform var(--dur-base) var(--ease-out); }
+  .btn:hover :global(.btn__arrow) { transform: translateX(4px); }
+</style>
