@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Heading from '../components/ui/Heading.astro';
 import Button from '../components/ui/Button.astro';
 import Brandmark from '../components/brand/Brandmark.astro';
+import { path } from '../i18n/config';
 ---
 <BaseLayout lang="nl" routeKey="home">
   <section class="nf surface-cream">
@@ -10,7 +11,7 @@ import Brandmark from '../components/brand/Brandmark.astro';
       <Brandmark class="nf__mark" />
       <Heading lines={['Deze pagina is', '*even koffie halen.*']} as="h1" size="display" />
       <p class="t-lead">Sorry — deze pagina bestaat niet (meer). / This page doesn’t exist.</p>
-      <Button href="/">Terug naar Milly’s</Button>
+      <Button href={path('home', 'nl')}>Terug naar Milly’s</Button>
     </div>
   </section>
 </BaseLayout>

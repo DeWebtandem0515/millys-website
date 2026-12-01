@@ -6,7 +6,7 @@ import ConceptBadge from '../components/layout/ConceptBadge.astro';
 import MobileBar from '../components/layout/MobileBar.astro';
 import { site, isDemo, mapsLink } from '../data/site';
 import { openingHours } from '../data/opening-hours';
-import { languages, langs, path, type Lang, type RouteKey } from '../i18n/config';
+import { languages, langs, path, asset, type Lang, type RouteKey } from '../i18n/config';
 import { t } from '../i18n/ui';
 import serifFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
 import serifItalicFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2?url';
@@ -15,9 +15,9 @@ import sansFont from '@fontsource-variable/manrope/files/manrope-latin-wght-norm
 interface Props { lang: Lang; routeKey: RouteKey; }
 const { lang, routeKey } = Astro.props;
 const meta = t(lang).meta[routeKey];
-const base = site.url;
+const base = Astro.site?.toString() ?? site.url;
 const abs = (p: string) => new URL(p, base).toString();
-const ogImage = abs('/og-image.jpg');
+const ogImage = abs(asset('/og-image.jpg'));
 
 // Structured data alleen met echte bedrijfsgegevens (adres bekend) én in productiemodus.
 const jsonLd = !isDemo && site.address ? {
@@ -59,10 +59,10 @@ const jsonLd = !isDemo && site.address ? {
     <link rel="preload" href={serifItalicFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#E3D8CD" />
-    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" sizes="any" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={asset('/brand/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('/favicon.png')} sizes="any" type="image/png" />
+    <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={asset('/sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

@@ -83,10 +83,16 @@ Alles is gecentraliseerd; geen gedupliceerde gegevens in componenten.
 4. `public/robots.txt`: vervangen (instructie staat in het bestand)
 5. `src/data/menu.ts`: `menuIsConcept = false`; `src/data/campaigns.ts`: `concept: false`
 
+## Online bekijken — GitHub Pages
+
+Elke push naar `main` bouwt en publiceert de site automatisch via `.github/workflows/pages.yml`:
+**https://dewebtandem0515.github.io/millys-website/**
+De workflow zet `SITE_URL` en `BASE_PATH` (subpad `/millys-website`); lokaal en op Netlify draait de site gewoon op de root.
+
 ## Netlify
 
 `netlify.toml` staat klaar: build `npm run build`, publish `dist`, Node 22, cache-headers voor `/images` en `/_astro`, en in demo-modus `noindex`. Geen environment variables nodig, geen externe API’s.
-**Er is niets gedeployed of gepusht.**
+Nog niet aan Netlify gekoppeld (Netlify-login op de ontwikkelmachine was verlopen).
 
 ## Kwaliteit (gemeten, 1 december 2026, lokaal)
 

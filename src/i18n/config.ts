@@ -21,4 +21,10 @@ export const routes: Record<RouteKey, Record<Lang, string>> = {
   visit: { nl: '/bezoek/', en: '/en/visit/' },
 };
 
-export const path = (key: RouteKey, lang: Lang) => routes[key][lang];
+/** Prefix voor hosting op een subpad (bv. GitHub Pages: /millys-website/) */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Pad naar een bestand in public/, inclusief eventueel base-subpad */
+export const asset = (p: string) => `${BASE}${p.startsWith('/') ? p : '/' + p}`;
+
+export const path = (key: RouteKey, lang: Lang) => asset(routes[key][lang]);

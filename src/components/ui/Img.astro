@@ -1,5 +1,6 @@
 ---
 import meta from '../../data/images.json';
+import { asset } from '../../i18n/config';
 interface Props {
   name: string;
   alt: string;
@@ -10,11 +11,11 @@ interface Props {
 const { name, alt, sizes = '100vw', priority = false, class: cls } = Astro.props;
 const m = (meta as Record<string, { w: number; h: number; widths: number[] }>)[name];
 if (!m) throw new Error(`Onbekende afbeelding: ${name}`);
-const srcset = m.widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(', ');
+const srcset = m.widths.map((w) => `${asset(`/images/${name}-${w}.webp`)} ${w}w`).join(', ');
 const fallback = m.widths[Math.min(1, m.widths.length - 1)];
 ---
 <img
-  src={`/images/${name}-${fallback}.webp`}
+  src={asset(`/images/${name}-${fallback}.webp`)}
   srcset={srcset}
   sizes={sizes}
   width={m.w}
